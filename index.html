@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>K-GLOW | Korean Skin &amp; Hair Care</title>
+
+  <script>try { document.documentElement.setAttribute('data-theme', localStorage.getItem('kg_theme') || 'light'); } catch (e) {}</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Marcellus&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/beerslider/dist/BeerSlider.css">
+</head>
+<body data-page="home">
+
+  <div class="top-bar">
+    <div>
+      K-GLOW EGYPT — Authentic Korean Skin &amp; Hair Care Catalog
+    </div>
+
+    <div class="currency">
+      <span>Currency:</span>
+      <button id="usd" class="active" type="button">USD</button>
+      <button id="egp" type="button">EGP</button>
+    </div>
+  </div>
+
+  <header>
+    <div class="nav-wrap">
+
+      <div class="brand" data-link="home">
+        <span class="brand-title">K-GLOW</span>
+        <span class="brand-tag">KOREAN BEAUTY</span>
+      </div>
+
+      <ul class="nav-tabs">
+        <li data-link="home">Home</li>
+        <li data-link="skin">Skin Care</li>
+        <li data-link="hair">Hair Care</li>
+        <li data-link="about">About Us</li>
+        <li data-link="contact">Contact</li>
+        <li data-link="account" id="navAccount">Log In / Sign Up</li>
+      </ul>
+
+      <div class="nav-search">
+        <input type="text" id="navSearch" autocomplete="off"
+               placeholder="Search for your product...">
+        <button id="navSearchBtn" aria-label="Search">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="nav-actions">
+
+        <button class="icon-btn" id="themeBtn" aria-label="Theme">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+
+        <button class="icon-btn" id="favBtn" aria-label="Favorites">
+          <i class="fa-regular fa-heart" aria-hidden="true"></i>
+          <span class="count" id="favCount">0</span>
+        </button>
+
+        <button class="icon-btn" id="cartBtn" aria-label="Cart">
+          <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+          <span class="count" id="cartCount">0</span>
+        </button>
+
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page" id="page-home">
+
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Discover Your Natural Glow</h1>
+        <p>
+          Elevate your routine with K-GLOW. A curated selection of Korean brands for skin and hair care.
+        </p>
+        <a href="skincare.html" class="btn-dark">Shop Now</a>
+      </div>
+
+      <div class="hero-media">
+        <div class="hero-img"><img src="assets/images/hero.jpg" alt="Glowing skin"></div>
+
+        <div class="float-card">
+          <span>Heartleaf 77 Soothing Toner</span>
+          <b>$23</b>
+        </div>
+
+        <div class="seal">
+          <i class="fa-solid fa-leaf" aria-hidden="true"></i>
+          <span>K-GLOW<br>KOREAN BEAUTY</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+    <section id="products">
+      <div class="tabs">
+        <button class="tab active" data-tab="featured">K-Glow Picks</button>
+        <button class="tab" data-tab="new">New Arrivals</button>
+      </div>
+
+      <div class="carousel">
+        <button class="arrow left" id="prevBtn" aria-label="Previous">
+          <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+        </button>
+
+        <div class="track" id="track"></div>
+
+        <button class="arrow right" id="nextBtn" aria-label="Next">
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </button>
+      </div>
+    </section>
+
+    <div class="marquee">
+      <div class="marquee-inner" id="marquee"></div>
+    </div>
+
+    <h2 class="section-title">Choose Your Care Routine</h2>
+    <section class="tiles">
+      <a href="skincare.html" class="tile">
+        <div class="tile-img"><img src="assets/images/products/1.jpg" alt=""></div>
+        <div class="tile-body">
+          <h3>Skin Care</h3>
+          <p>
+            Korean serums, creams, cleansers and sunscreens for every skin type.
+          </p>
+          <span class="btn-dark">Shop Now</span>
+        </div>
+      </a>
+
+      <a href="haircare.html" class="tile">
+        <div class="tile-img"><img src="assets/images/products/136.jpg" alt=""></div>
+        <div class="tile-body">
+          <h3>Hair Care</h3>
+          <p>
+            Shampoos, masks, scalp tonics and serums for damaged and thinning hair.
+          </p>
+          <span class="btn-dark">Shop Now</span>
+        </div>
+      </a>
+    </section>
+
+    <h2 class="section-title">Discover the World of K-Glow</h2>
+    <section class="craft">
+      <div class="craft-img"><img src="assets/images/tote.jpg" alt=""></div>
+      <div class="craft-card">
+        <h3>Carefully Selected Brands</h3>
+        <p>
+          We pick well-known Korean brands to bring you skin and hair care products for every need.
+        </p>
+      </div>
+
+      <div class="craft-img"><img src="assets/images/spice.jpg" alt=""></div>
+      <div class="craft-card">
+        <h3>Search by Ingredient</h3>
+        <p>
+          Search by active ingredients like Centella, Niacinamide and Rosemary, and filter by skin or hair type.
+        </p>
+      </div>
+
+      <div class="craft-card">
+        <h3>Smart Filters</h3>
+        <p>
+          Filter by brand, skin type or hair type to find the right product for your concern.
+        </p>
+      </div>
+      <div class="craft-img"><img src="assets/images/soap.jpg" alt=""></div>
+
+      <div class="craft-card">
+        <h3>Join Our Journey</h3>
+        <p>
+          Follow us and discover everything new in Korean skin and hair care.
+        </p>
+      </div>
+      <div class="craft-img"><img src="assets/images/fist.jpg" alt=""></div>
+    </section>
+
+    <!-- BEFORE / AFTER SLIDER -->
+    <h2 class="section-title ba-title">Before And After Using Natural Products</h2>
+    <p class="section-sub">Skin transformation after 2 weeks of using our products</p>
+    <div class="beer-slider" id="baSlider" data-beer-label="After">
+      <img src="assets/images/before-after/after.jpg" alt="After using our products">
+      <div class="beer-reveal" data-beer-label="Before">
+        <img src="assets/images/before-after/before.jpg" alt="Before using our products">
+      </div>
+    </div>
+
+    <!-- TESTIMONIALS (sample text - replace with real reviews) -->
+    <h2 class="section-title">What Our Customers Say</h2>
+    <div class="reviews-slider">
+      <button class="rv-arrow" id="rvPrev" type="button" aria-label="Previous reviews"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+    <section class="testimonials" id="rvTrack">
+      <article class="review">
+        <p>
+          K-GLOW made choosing my routine so easy. The smart filters helped me find exactly what my skin needed!
+        </p>
+        <div class="review-by"><img src="assets/images/sarah.jpg" alt="">
+          <div><div class="stars">★★★★★</div><strong>Sarah Johnson</strong><small>New York, USA</small></div></div>
+      </article>
+
+      <article class="review">
+        <p>
+          I found my favorite Korean serum fast thanks to the brand and skin-type filters.
+        </p>
+        <div class="review-by"><img src="assets/images/emma.jpg" alt="">
+          <div><div class="stars">★★★★★</div><strong>Emma Williams</strong><small>London, UK</small></div></div>
+      </article>
+
+      <article class="review">
+        <p>
+          The hair care section is excellent, and choosing my governorate and area made ordering so easy.
+        </p>
+        <div class="review-by"><img src="assets/images/sophia.jpg" alt="">
+          <div><div class="stars">★★★★★</div><strong>Sophia Lee</strong><small>Sydney, Australia</small></div></div>
+      </article>
+
+      <article class="review">
+        <p>
+          I love shopping by brand. Everything is organized and easy to order.
+        </p>
+        <div class="review-by"><img src="assets/images/maria.jpg" alt="">
+          <div><div class="stars">★★★★★</div><strong>Maria Garcia</strong><small>Barcelona, Spain</small></div></div>
+      </article>
+
+      <article class="review">
+        <p>
+          I was worried about fake products when shopping for skincare online, but everything I received from K-GLOW was 100% authentic.
+        </p>
+        <div class="review-by"><img src="assets/images/customer1.jpg" alt="">
+          <div><div class="stars">★★★★★</div><strong>Olivia Brown</strong><small>Toronto, Canada</small></div></div>
+      </article>
+
+      <article class="review">
+        <p>
+          I compared the prices with other stores and K-GLOW's prices are all great. I was finally able to treat my skin with their products.
+        </p>
+        <div class="review-by"><img src="assets/images/customer2.jpg" alt="">
+          <div><div class="stars">★★★★★</div><strong>Hannah Schmidt</strong><small>Berlin, Germany</small></div></div>
+      </article>
+    </section>
+      <button class="rv-arrow" id="rvNext" type="button" aria-label="Next reviews"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+    </div>
+    <p class="note">Sample reviews — replace them with your real customer reviews</p>
+
+    <!-- ACCOUNT CALL TO ACTION -->
+    <section class="auth-cta" id="authCta">
+      <div>
+        <h3>Join the K-GLOW Family</h3>
+        <p>Create a free account to save your favorites and get product recommendations made for you.</p>
+      </div>
+      <button type="button" class="btn-dark" data-link="account">Log In / Sign Up</button>
+    </section>
+
+    <!-- PHOTO GALLERY -->
+    <section class="gallery">
+      <div><img src="assets/images/gallery/g1.jpg" alt=""></div>
+      <div><img src="assets/images/gallery/g2.jpg" alt=""></div>
+      <div><img src="assets/images/gallery/g3.jpg" alt=""></div>
+      <div><img src="assets/images/gallery/g4.jpg" alt="" style="object-position:92% 50%"></div>
+      <div><img src="assets/images/gallery/g5.jpg" alt="" style="object-position:12% 50%"></div>
+      <div><img src="assets/images/gallery/g6.jpg" alt="" style="object-position:8% 50%"></div>
+    </section>
+    </div>
+
+  </section>
+
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <div class="brand-title">K-GLOW</div>
+        <p>
+          K-GLOW is a Korean skin and hair care store. Shop by brand and find the right product for your skin or hair concern.
+        </p>
+      </div>
+
+      <div>
+        <h4>Shop</h4>
+        <a href="skincare.html">Skin Care</a>
+        <a href="haircare.html">Hair Care</a>
+      </div>
+
+      <div>
+        <h4>Quick Links</h4>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="account.html">My Account</a>
+      </div>
+
+      <div>
+        <h4>Subscribe to Our Newsletter</h4>
+        <input type="email" id="newsletterMail" placeholder="Enter your email" aria-label="Email">
+        <button class="btn-teal" id="newsletterBtn">Subscribe</button>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 K-GLOW. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <!-- CART / FAVORITES DRAWER -->
+  <div class="overlay" id="overlay">
+    <aside class="drawer">
+      <div class="drawer-head"><h3 id="drawerTitle"></h3><button class="close-btn" data-close="overlay" aria-label="Close">✕</button></div>
+      <div class="drawer-body" id="drawerBody"></div>
+      <div class="drawer-foot" id="drawerFoot"></div>
+    </aside>
+  </div>
+
+  <div class="modal" id="modal"><div class="modal-card" id="modalBody"></div></div>
+
+  <div class="modal" id="checkout"><div class="modal-card" id="checkoutBody"></div></div>
+
+  <div class="toast" id="toast"></div>
+
+  <button type="button" class="back-to-top invisible" id="backToTop" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <!-- Our scripts: data first, then the logic -->
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/beerslider/dist/BeerSlider.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

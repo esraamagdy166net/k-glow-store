@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log In / Sign Up | K-GLOW</title>
+
+  <!-- Apply the saved theme before the page is drawn -->
+  <script>try { document.documentElement.setAttribute('data-theme', localStorage.getItem('kg_theme') || 'light'); } catch (e) {}</script>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Marcellus&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 (loaded BEFORE our stylesheet so our own rules can override it) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome (icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- Our stylesheets -->
+  <link rel="stylesheet" href="css/home.css">
+  <!-- AOS (Animate On Scroll) — used for the success message -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+</head>
+<body data-page="account">
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div>
+      K-GLOW EGYPT — Authentic Korean Skin &amp; Hair Care Catalog
+    </div>
+
+    <!-- Currency switch -->
+    <div class="currency">
+      <span>Currency:</span>
+      <button id="usd" class="active" type="button">USD</button>
+      <button id="egp" type="button">EGP</button>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header>
+    <div class="nav-wrap">
+
+      <!-- Logo -->
+      <div class="brand" data-link="home">
+        <span class="brand-title">K-GLOW</span>
+        <span class="brand-tag">KOREAN BEAUTY</span>
+      </div>
+
+      <!-- Links (the current page gets class="active") -->
+      <ul class="nav-tabs">
+        <li data-link="home">Home</li>
+        <li data-link="skin">Skin Care</li>
+        <li data-link="hair">Hair Care</li>
+        <li data-link="about">About Us</li>
+        <li data-link="contact">Contact</li>
+        <li data-link="account" id="navAccount">Log In / Sign Up</li>
+      </ul>
+
+      <!-- Search -->
+      <div class="nav-search">
+        <input type="text" id="navSearch" autocomplete="off"
+               placeholder="Search for your product...">
+        <button id="navSearchBtn" aria-label="Search">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- Action buttons -->
+      <div class="nav-actions">
+
+        <!-- Dark / light theme switch -->
+        <button class="icon-btn" id="themeBtn" aria-label="Theme">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+
+        <!-- Favorites -->
+        <button class="icon-btn" id="favBtn" aria-label="Favorites">
+          <i class="fa-regular fa-heart" aria-hidden="true"></i>
+          <span class="count" id="favCount">0</span>
+        </button>
+
+        <!-- Cart -->
+        <button class="icon-btn" id="cartBtn" aria-label="Cart">
+          <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+          <span class="count" id="cartCount">0</span>
+        </button>
+
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page container" id="page-account">
+      <!-- ACCOUNT: LOG IN / SIGN UP (Bootstrap 5) -->
+      <section class="auth container-fluid px-0" id="account">
+        <div class="row g-0">
+
+          <!-- Image side -->
+          <div class="col-md-6 auth-img">
+            <img src="assets/images/gallery/g1.jpg" alt="">
+            <div class="auth-img-text">
+              <h3>Join the K-GLOW Family</h3>
+              <p>Save your favorites, track your orders and get product recommendations made for you.</p>
+            </div>
+          </div>
+
+          <!-- Form side -->
+          <div class="col-md-6 auth-card">
+            <div id="authForms">
+
+              <!-- Success message, animated with AOS -->
+              <div class="auth-msg d-none" id="authMsg" data-aos="zoom-in" data-aos-duration="500" role="alert" aria-live="polite">
+                <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                <span id="authMsgText"></span>
+              </div>
+
+              <ul class="nav nav-pills nav-fill auth-tabs mb-4" role="tablist">
+                <li class="nav-item" role="presentation">
+                  <button type="button" class="nav-link auth-tab active" role="tab" data-auth="login">Log In</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button type="button" class="nav-link auth-tab" role="tab" data-auth="signup">Sign Up</button>
+                </li>
+              </ul>
+
+              <!-- LOG IN -->
+              <form class="auth-form" id="loginForm" novalidate>
+                <h3>Welcome back</h3>
+                <p class="text-secondary mb-3">Log in to your K-GLOW account.</p>
+            <div class="mb-3">
+              <label for="loginEmail" class="form-label fw-semibold">Email</label>
+              <input id="loginEmail" name="loginEmail" type="email" class="form-control" autocomplete="email" placeholder="you@example.com">
+              <div class="invalid-feedback invisible" data-err="loginEmail"></div>
+            </div>
+            <div class="mb-3">
+              <label for="loginPass" class="form-label fw-semibold">Password</label>
+              <div class="input-group has-validation">
+                <input id="loginPass" name="loginPass" type="password" class="form-control" autocomplete="current-password" placeholder="••••••••">
+                <button type="button" class="btn btn-outline-secondary pw-toggle" data-pw="loginPass" aria-label="Show password"><i class="fa-solid fa-eye" aria-hidden="true"></i></button>
+                <div class="invalid-feedback invisible" data-err="loginPass"></div>
+              </div>
+            </div>
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                  <div class="form-check mb-0">
+                    <input class="form-check-input" type="checkbox" id="loginRemember">
+                    <label class="form-check-label" for="loginRemember">Remember me</label>
+                  </div>
+                  <button type="button" class="btn btn-link p-0 link-btn" id="forgotBtn">Forgot password?</button>
+                </div>
+                <div class="alert alert-danger py-2 d-none" id="loginFormErr" role="alert"></div>
+                <button type="submit" class="btn btn-dark rounded-pill w-100 py-2" id="loginBtn">Log In</button>
+                <p class="text-center text-secondary mt-3 mb-0">New to K-GLOW? <button type="button" class="btn btn-link p-0 align-baseline link-btn" data-auth="signup">Create an account</button></p>
+              </form>
+
+              <!-- SIGN UP -->
+              <form class="auth-form" id="signupForm" novalidate hidden>
+                <h3>Create your account</h3>
+                <p class="text-secondary mb-3">It only takes a minute.</p>
+            <div class="mb-3">
+              <label for="suName" class="form-label fw-semibold">Full name</label>
+              <input id="suName" name="suName" type="text" class="form-control" autocomplete="name" placeholder="Your full name">
+              <div class="invalid-feedback invisible" data-err="suName"></div>
+            </div>
+            <div class="mb-3">
+              <label for="suEmail" class="form-label fw-semibold">Email</label>
+              <input id="suEmail" name="suEmail" type="email" class="form-control" autocomplete="email" placeholder="you@example.com">
+              <div class="invalid-feedback invisible" data-err="suEmail"></div>
+            </div>
+            <div class="mb-3">
+              <label for="suPhone" class="form-label fw-semibold">Phone number</label>
+              <input id="suPhone" name="suPhone" type="tel" class="form-control" autocomplete="tel" placeholder="+20 100 000 0000" dir="ltr">
+              <div class="invalid-feedback invisible" data-err="suPhone"></div>
+            </div>
+            <div class="mb-3">
+              <label for="suPass" class="form-label fw-semibold">Password</label>
+              <div class="input-group has-validation">
+                <input id="suPass" name="suPass" type="password" class="form-control" autocomplete="new-password" placeholder="••••••••">
+                <button type="button" class="btn btn-outline-secondary pw-toggle" data-pw="suPass" aria-label="Show password"><i class="fa-solid fa-eye" aria-hidden="true"></i></button>
+                <div class="invalid-feedback invisible" data-err="suPass"></div>
+              </div>
+            </div>
+                <div class="strength" id="pwStrength" aria-hidden="true"><span></span><span></span><span></span><span></span><em id="pwStrengthText"></em></div>
+            <div class="mb-3">
+              <label for="suPass2" class="form-label fw-semibold">Confirm password</label>
+              <div class="input-group has-validation">
+                <input id="suPass2" name="suPass2" type="password" class="form-control" autocomplete="new-password" placeholder="••••••••">
+                <button type="button" class="btn btn-outline-secondary pw-toggle" data-pw="suPass2" aria-label="Show password"><i class="fa-solid fa-eye" aria-hidden="true"></i></button>
+                <div class="invalid-feedback invisible" data-err="suPass2"></div>
+              </div>
+            </div>
+                <div class="form-check mb-3">
+                  <input class="form-check-input" type="checkbox" id="suTerms">
+                  <label class="form-check-label" for="suTerms">I agree to the Terms &amp; Privacy Policy</label>
+                  <div class="invalid-feedback invisible" data-err="suTerms"></div>
+                </div>
+                <div class="alert alert-danger py-2 d-none" id="signupFormErr" role="alert"></div>
+                <button type="submit" class="btn btn-dark rounded-pill w-100 py-2" id="signupBtn">Create Account</button>
+                <p class="text-center text-secondary mt-3 mb-0">Already have an account? <button type="button" class="btn btn-link p-0 align-baseline link-btn" data-auth="login">Log in</button></p>
+              </form>
+            </div>
+
+            <!-- Success / signed-in state -->
+            <div class="auth-done" id="authDone" hidden>
+              <div class="auth-check">✓</div>
+              <h3 id="authDoneTitle">Welcome!</h3>
+              <p class="text-secondary" id="authDoneText"></p>
+              <ul class="auth-info" id="authInfo"></ul>
+              <a href="skincare.html" class="btn btn-dark rounded-pill px-4">Start Shopping</a>
+              <button type="button" class="btn btn-link link-btn" id="logoutBtn">Log out</button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <div class="brand-title">K-GLOW</div>
+        <p>
+          K-GLOW is a Korean skin and hair care store. Shop by brand and find the right product for your skin or hair concern.
+        </p>
+      </div>
+
+      <div>
+        <h4>Shop</h4>
+        <a href="skincare.html">Skin Care</a>
+        <a href="haircare.html">Hair Care</a>
+      </div>
+
+      <div>
+        <h4>Quick Links</h4>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="account.html">My Account</a>
+      </div>
+
+      <div>
+        <h4>Subscribe to Our Newsletter</h4>
+        <input type="email" id="newsletterMail" placeholder="Enter your email" aria-label="Email">
+        <button class="btn-teal" id="newsletterBtn">Subscribe</button>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 K-GLOW. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <!-- CART / FAVORITES DRAWER -->
+  <div class="overlay" id="overlay">
+    <aside class="drawer">
+      <div class="drawer-head"><h3 id="drawerTitle"></h3><button class="close-btn" data-close="overlay" aria-label="Close">✕</button></div>
+      <div class="drawer-body" id="drawerBody"></div>
+      <div class="drawer-foot" id="drawerFoot"></div>
+    </aside>
+  </div>
+
+  <!-- CHECKOUT MODAL -->
+  <div class="modal" id="checkout"><div class="modal-card" id="checkoutBody"></div></div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- BACK TO TOP -->
+  <button type="button" class="back-to-top invisible" id="backToTop" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <!-- Our scripts: data first, then the logic -->
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

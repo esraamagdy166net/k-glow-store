@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Us | K-GLOW</title>
+
+  <!-- Apply the saved theme before the page is drawn -->
+  <script>try { document.documentElement.setAttribute('data-theme', localStorage.getItem('kg_theme') || 'light'); } catch (e) {}</script>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Marcellus&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 (loaded BEFORE our stylesheet so our own rules can override it) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome (icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- Our stylesheets -->
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/about-contact.css">
+</head>
+<body data-page="contact">
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div>
+      K-GLOW EGYPT — Authentic Korean Skin &amp; Hair Care Catalog
+    </div>
+
+    <!-- Currency switch -->
+    <div class="currency">
+      <span>Currency:</span>
+      <button id="usd" class="active" type="button">USD</button>
+      <button id="egp" type="button">EGP</button>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header>
+    <div class="nav-wrap">
+
+      <!-- Logo -->
+      <div class="brand" data-link="home">
+        <span class="brand-title">K-GLOW</span>
+        <span class="brand-tag">KOREAN BEAUTY</span>
+      </div>
+
+      <!-- Links (the current page gets class="active") -->
+      <ul class="nav-tabs">
+        <li data-link="home">Home</li>
+        <li data-link="skin">Skin Care</li>
+        <li data-link="hair">Hair Care</li>
+        <li data-link="about">About Us</li>
+        <li data-link="contact">Contact</li>
+        <li data-link="account" id="navAccount">Log In / Sign Up</li>
+      </ul>
+
+      <!-- Search -->
+      <div class="nav-search">
+        <input type="text" id="navSearch" autocomplete="off"
+               placeholder="Search for your product...">
+        <button id="navSearchBtn" aria-label="Search">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- Action buttons -->
+      <div class="nav-actions">
+
+        <!-- Dark / light theme switch -->
+        <button class="icon-btn" id="themeBtn" aria-label="Theme">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+
+        <!-- Favorites -->
+        <button class="icon-btn" id="favBtn" aria-label="Favorites">
+          <i class="fa-regular fa-heart" aria-hidden="true"></i>
+          <span class="count" id="favCount">0</span>
+        </button>
+
+        <!-- Cart -->
+        <button class="icon-btn" id="cartBtn" aria-label="Cart">
+          <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+          <span class="count" id="cartCount">0</span>
+        </button>
+
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Contact us -->
+    <div class="all-page">
+      <section class="page container" id="page-contact">
+        <h2 class="page-title">Contact Us</h2>
+        <div class="contact-wrap">
+          <div class="panel">
+            <form id="contactForm" novalidate>
+              <div class="field">
+                <label for="cName">Name</label>
+                <input type="text" id="cName" autocomplete="name" />
+                <small class="field-err" id="errName"></small>
+              </div>
+
+              <div class="field">
+                <label for="cMail">Email</label>
+                <input type="email" id="cMail" autocomplete="email" />
+                <small class="field-err" id="errMail"></small>
+              </div>
+
+              <div class="field">
+                <label for="cMsg">Your message</label>
+                <textarea id="cMsg" rows="5" maxlength="500"></textarea>
+                <small class="char-count"><span id="cCount">0</span> /500</small>
+                <small class="field-err" id="errMsg"></small>
+              </div>
+              <button type="submit" class="btn-dark" id="contactSend">
+                Send
+              </button>
+            </form>
+          </div>
+          <div class="panel center">
+            <h3>Contact Details</h3>
+            <p dir="ltr">
+              hello@k-glow.example<br />+20 100 000 0000<br />Damietta, Egypt
+            </p>
+            <p class="muted">Sunday - Thursday, 10 AM - 6 PM</p>
+            <div id="map">
+              <iframe
+                title="K-GLOW location"
+                src="https://www.google.com/maps?q=مسجد+النخيل+رأس+البر+دمياط&output=embed"
+                width="100%"
+                height="250"
+                loading="lazy"
+              >
+              </iframe>
+            </div>
+            <a
+              href="https://www.google.com/maps/dir/?api=1&destination=شارع+النخيل+رأس+البر&travelmode=driving"
+              class="btn-map"
+              target="_blank"
+              rel="noopener"
+              >Get Directions</a
+            >
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <div class="brand-title">K-GLOW</div>
+        <p>
+          K-GLOW is a Korean skin and hair care store. Shop by brand and find the right product for your skin or hair concern.
+        </p>
+      </div>
+
+      <div>
+        <h4>Shop</h4>
+        <a href="skincare.html">Skin Care</a>
+        <a href="haircare.html">Hair Care</a>
+      </div>
+
+      <div>
+        <h4>Quick Links</h4>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="account.html">My Account</a>
+      </div>
+
+      <div>
+        <h4>Subscribe to Our Newsletter</h4>
+        <input type="email" id="newsletterMail" placeholder="Enter your email" aria-label="Email">
+        <button class="btn-teal" id="newsletterBtn">Subscribe</button>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 K-GLOW. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <!-- CART / FAVORITES DRAWER -->
+  <div class="overlay" id="overlay">
+    <aside class="drawer">
+      <div class="drawer-head"><h3 id="drawerTitle"></h3><button class="close-btn" data-close="overlay" aria-label="Close">✕</button></div>
+      <div class="drawer-body" id="drawerBody"></div>
+      <div class="drawer-foot" id="drawerFoot"></div>
+    </aside>
+  </div>
+
+  <!-- CHECKOUT MODAL -->
+  <div class="modal" id="checkout"><div class="modal-card" id="checkoutBody"></div></div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- BACK TO TOP -->
+  <button type="button" class="back-to-top invisible" id="backToTop" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <!-- Our scripts: data first, then the logic -->
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -236,9 +236,27 @@ header {
     max-width: calc(100% - 12px);
     grid-column: auto;
     order: 0;
+    /* If all 6 links don't fit on very narrow phones, scroll instead of wrapping to a 2nd line */
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
   }
-  .nav-tabs li { padding: 9px 8px; font-size: .62rem; border-bottom: 0; border-radius: 999px; }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tabs li {
+    padding: 9px 7px;
+    font-size: .6rem;
+    border-bottom: 0;
+    border-radius: 999px;
+    white-space: nowrap;   /* keep each label on one line so the bar never grows taller than body's padding-bottom */
+    flex: none;
+  }
   .nav-tabs li.active { background: var(--btn); color: #fff; }
+}
+
+/* Extra-small phones: a touch more room before the bar has to scroll */
+@media (max-width: 400px) {
+  .nav-tabs li { padding: 9px 6px; font-size: .56rem; }
 }
 
 
@@ -246,7 +264,7 @@ header {
 html[data-theme="dark"] { --soft: #16262C; }
 
 main { padding: 0 0 20px; }
-.container { max-width: var(--container); margin: 0 auto; padding: 0 clamp(24px, 3.5vw, 56px); }
+.container { max-width: var(--container); margin: 0 auto; padding: 0 var(--gutter); }
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
 
@@ -449,7 +467,7 @@ html[data-theme="dark"] .hero p { color: #BCD4D8; }
 .card-btn:hover { background: var(--btn-hover); }
 
 /* 4) MARQUEE */
-.marquee { overflow: hidden; background: #BFDCDC; margin: 54px 0 0; padding: 20px 0; border-radius: 0; width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); }
+.marquee { overflow: hidden; background: #BFDCDC; margin: 54px 0 0; padding: 20px 0; border-radius: 0; width: 100%; }
 .marquee-inner { display: flex; width: max-content; direction: ltr; animation: scroll-left 40s linear infinite; }
 .marquee-inner span { padding: 0 34px; font-family: 'Marcellus', 'Cairo', serif; font-size: clamp(1.3rem, 2.4vw, 2rem); color: #24424C; white-space: nowrap; }
 @keyframes scroll-left { to { transform: translateX(-50%); } }   /* content is duplicated, so -50% loops smoothly */
